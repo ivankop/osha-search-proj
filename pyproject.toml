@@ -1,0 +1,40 @@
+[project]
+name = "osha-search-proj"
+version = "0.1.0"
+description = "Searching OSHA documents in the Azure AI Search"
+readme = "README.md"
+authors = [
+    { name = "Van Pham", email = "vanpn@LIVE.COM" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "azure-identity>=1.27.0",
+    "azure-identity-broker>=1.3.0",
+    "azure-search-documents>=12.1.0",
+    "fastapi[standard]>=0.162.0",
+    "jupyter>=1.1.1",
+    "langchain>=1.5.2",
+    "langchain-community>=0.4.2",
+    "langchain-text-splitters>=1.2.0",
+    "matplotlib>=3.11.2",
+    "num2words>=0.5.14",
+    "numpy>=2.5.4",
+    "openai[standard]>=3.55.1",
+    "pandas>=3.1.0",
+    "plotly>=7.1.0",
+    "pymupdf>=2.1",
+    "pypdf>=7.1.1",
+    "scikit-learn>=1.9.1",
+    "scipy>=1.18.1",
+    "tiktoken>=0.14.0",
+]
+
+[project.scripts]
+panda-proj = "api:main"
+
+[build-system]
+requires = ["uv_build>=0.13.6,<0.14.0"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "api"
