@@ -64,9 +64,7 @@ To run in production mode, without auto-reload, use `uv run fastapi run src/api/
 
 Each request makes one embedding call and one chat-model call. If no chunks match, it returns a fixed message without calling the chat model.
 
-The model names and Azure endpoint are set at the top of [src/api/bills.py](src/api/bills.py) and [src/api/ingest.py](src/api/ingest.py).
-
-The older bill-summary search (`load_embedded_df()` and `search_docs()` in `bills.py`, over `bill_sum_data.csv`) is still in the code but no longer has a route.
+The model names and Azure endpoint are set in [src/api/ingest.py](src/api/ingest.py) (`CHAT_MODEL`, `EMBEDDING_MODEL`, `openai_client()`).
 
 ## Web chat app
 

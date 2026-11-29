@@ -5,10 +5,10 @@ from typing import Literal
 from fastapi import APIRouter
 from pydantic import BaseModel
 
-from api.bills import CHAT_MODEL, client
-from api.ingest import hybrid_search
+from api.ingest import CHAT_MODEL, hybrid_search, openai_client
 
 router = APIRouter()
+client = openai_client()
 
 
 @router.get("/")

@@ -1,0 +1,77 @@
+# Replace <ACR> with your registry name. Secrets come from:
+#   kubectl create secret generic osha-env --from-env-file=.env
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: osha-api
+spec:
+  replicas: 1
+  selector:
+    matchLabels: { app: osha-api }
+  template:
+    metadata:
+      labels: { app: osha-api }
+    spec:
+      containers:
+        - name: api
+          image: <ACR>.azurecr.io/osha-api:v1
+          ports:
+            - containerPort: 8000
+          envFrom:
+            - secretRef: { name: osha-env }
+          readinessProbe:
+            httpGet: { path: /, port: 8000 }
+            initialDelaySeconds: 5
+          livenessProbe:
+            httpGet: { path: /, port: 8000 }
+            initialDelaySeconds: 20
+          resources:
+            requests: { cpu: 100m, memory: 512Mi }
+            limits: { memory: 1Gi }
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: osha-api
+spec:
+  selector: { app: osha-api }
+  ports:
+    - port: 8000
+      targetPort: 8000
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: osha-web
+spec:
+  replicas: 1
+  selector:
+    matchLabels: { app: osha-web }
+  template:
+    metadata:
+      labels: { app: osha-web }
+    spec:
+      containers:
+        - name: web
+          image: <ACR>.azurecr.io/osha-web:v1
+          ports:
+            - containerPort: 80
+          readinessProbe:
+            httpGet: { path: /, port: 80 }
+          resources:
+            requests: { cpu: 50m, memory: 64Mi }
+            limits: { memory: 128Mi }
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: osha-web
+spec:
+  type: LoadBalancer
+  # Uncomment to restrict who can reach the app (and spend your OpenAI quota):
+  # loadBalancerSourceRanges:
+  #   - 203.0.113.4/32
+  selector: { app: osha-web }
+  ports:
+    - port: 80
+      targetPort: 80

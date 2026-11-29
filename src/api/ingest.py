@@ -39,6 +39,7 @@ load_dotenv()
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 DATA_DIR = PROJECT_ROOT / "data"
 
+CHAT_MODEL = "gpt-6-luna-1"  # Azure deployment name, used by the API endpoints
 EMBEDDING_MODEL = "text-embedding-ada-002"  # Azure deployment name
 EMBEDDING_DIMENSIONS = 1536
 EMBED_BATCH_SIZE = 64
