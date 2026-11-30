@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
         - name: api
-          image: <ACR>.azurecr.io/osha-api:v1
+          image: vanteckacr.azurecr.io/osha-api:v1
           ports:
             - containerPort: 8000
           envFrom:
@@ -53,7 +53,7 @@ spec:
     spec:
       containers:
         - name: web
-          image: <ACR>.azurecr.io/osha-web:v1
+          image: vanteckacr.azurecr.io/osha-web:v1
           ports:
             - containerPort: 80
           readinessProbe:
