@@ -67,11 +67,36 @@ kind: Service
 metadata:
   name: osha-web
 spec:
-  type: LoadBalancer
-  # Uncomment to restrict who can reach the app (and spend your OpenAI quota):
-  # loadBalancerSourceRanges:
-  #   - 203.0.113.4/32
+  # Internal only; public traffic comes in through the Ingress below.
   selector: { app: osha-web }
   ports:
     - port: 80
       targetPort: 80
+---
+# HTTPS for yenom.me. TLS terminates at the ingress controller (AKS app routing
+# add-on); cert-manager gets and renews the certificate from Let's Encrypt using
+# the ClusterIssuer in cert-issuer.yaml. HTTP is redirected to HTTPS.
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: osha-web
+  annotations:
+    cert-manager.io/cluster-issuer: letsencrypt-prod
+    nginx.ingress.kubernetes.io/proxy-read-timeout: "120"
+    # Uncomment to restrict who can reach the app (and spend your OpenAI quota):
+    # nginx.ingress.kubernetes.io/whitelist-source-range: 203.0.113.4/32
+spec:
+  ingressClassName: webapprouting.kubernetes.azure.com
+  tls:
+    - hosts: [yenom.me]
+      secretName: yenom-me-tls
+  rules:
+    - host: yenom.me
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: osha-web
+                port: { number: 80 }

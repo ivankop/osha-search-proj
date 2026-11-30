@@ -58,7 +58,7 @@ If you add a chunk field, update both `chunk_document()` and `build_index()`. If
 
 ## Deployment (AKS)
 
-`Dockerfile.api` (root) builds the API image with uv. `src/web/Dockerfile` builds the React app and serves it from nginx; `src/web/nginx.conf` proxies `/search` to the `osha-api` Service, which replaces the Vite proxy in production. If the web app calls a new endpoint, add a `location` there as well as in `vite.config.js`. `k8s/app.yaml` holds both Deployments and Services (`<ACR>` placeholder in the image names). Pods get env vars from the `osha-env` secret created with `kubectl create secret generic osha-env --from-env-file=.env`. Ingestion runs locally, not in the cluster.
+`Dockerfile.api` (root) builds the API image with uv. `src/web/Dockerfile` builds the React app and serves it from nginx; `src/web/nginx.conf` proxies `/search` to the `osha-api` Service, which replaces the Vite proxy in production. If the web app calls a new endpoint, add a `location` there as well as in `vite.config.js`. `k8s/app.yaml` holds both Deployments and ClusterIP Services plus an Ingress for `yenom.me` (AKS app routing add-on, class `webapprouting.kubernetes.azure.com`); TLS certs come from cert-manager via the Let's Encrypt ClusterIssuers in `k8s/cert-issuer.yaml`. Pods get env vars from the `osha-env` secret created with `kubectl create secret generic osha-env --from-env-file=.env`. Ingestion runs locally, not in the cluster.
 
 ## Configuration
 

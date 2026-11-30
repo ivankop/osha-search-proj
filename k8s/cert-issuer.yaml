@@ -1,0 +1,30 @@
+# Let's Encrypt issuer for cert-manager (HTTP-01 challenge through the app routing ingress).
+# Set email to an address that should receive certificate expiry notices.
+# Test against letsencrypt-staging first if you're iterating; prod has rate limits.
+apiVersion: cert-manager.io/v1
+kind: ClusterIssuer
+metadata:
+  name: letsencrypt-staging
+spec:
+  acme:
+    server: https://acme-staging-v02.api.letsencrypt.org/directory
+    email: vanpn@live.com
+    privateKeySecretRef: { name: letsencrypt-staging-key }
+    solvers:
+      - http01:
+          ingress:
+            ingressClassName: webapprouting.kubernetes.azure.com
+---
+apiVersion: cert-manager.io/v1
+kind: ClusterIssuer
+metadata:
+  name: letsencrypt-prod
+spec:
+  acme:
+    server: https://acme-v02.api.letsencrypt.org/directory
+    email: vanpn@live.com
+    privateKeySecretRef: { name: letsencrypt-prod-key }
+    solvers:
+      - http01:
+          ingress:
+            ingressClassName: webapprouting.kubernetes.azure.com
